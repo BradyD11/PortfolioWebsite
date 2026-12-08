@@ -23,9 +23,20 @@ export const VITALS = [
  * Decimal years, so the timeline can plot real overlap rather than a tidy
  * one-after-another list. `end: null` means the role is current.
  */
-export const AXIS = { start: 2024.0, end: 2027.6, now: 2026.66 }
+const today = new Date()
+export const AXIS = { start: 2024.0, end: 2027.6, now: today.getFullYear() + today.getMonth() / 12 + today.getDate() / 365 }
 
 export const ROLES = [
+  {
+    org: 'Garmin',
+    title: 'Software Engineer Intern',
+    place: 'Chandler, AZ',
+    span: 'Nov 2026 — present',
+    start: 2026.83,
+    end: null,
+    tone: 'sky',
+    points: ['Software engineer on the Aerodata team.'],
+  },
   {
     org: 'The Luminosity Lab',
     title: 'Software Engineer',
@@ -58,10 +69,10 @@ export const ROLES = [
     org: 'Pivotal Energy Solutions',
     title: 'Software Engineer Intern',
     place: 'Gilbert, AZ · part-time through school',
-    span: 'Apr 2024 — Jun 2026',
+    span: 'Apr 2024 — May 2026',
     start: 2024.25,
-    end: 2026.42,
-    tone: 'sky',
+    end: 2026.4,
+    tone: 'ink',
     points: [
       'Refactored Python serializer validation logic into a JSON-based REST API, making data verification language-agnostic and easier to scale.',
       'Increased unit test coverage by 90% across 20+ interconnected modules with comprehensive Python test suites.',
@@ -152,6 +163,20 @@ export const PROJECTS = [
       ['Loop', 'Score → re-parameterize'],
     ],
     stack: ['Python', 'PyTorch', 'SLURM', 'Apptainer', 'HPC'],
+  },
+  {
+    id: 'gcnn',
+    name: 'Graph neural network for sports analytics',
+    kind: 'Applied ML · Sun Devil Athletics',
+    href: null,
+    line: 'A graph convolutional network that reads a game as a graph of players rather than a table of stats.',
+    body: 'Each player becomes a node and the edges come from how players relate on the field, so the model sees structure that per-player box scores throw away. Stacked graph convolutions pass information between neighbouring players, and the pooled graph feeds the prediction. The work is under NDA with Sun Devil Athletics, so the sport, data and prediction target stay private.',
+    facts: [
+      ['Model', 'Graph convolutional network'],
+      ['Framework', 'PyTorch'],
+      ['Status', 'In development · under NDA'],
+    ],
+    stack: ['Python', 'PyTorch', 'Graph Neural Networks'],
   },
   {
     id: 'converten',

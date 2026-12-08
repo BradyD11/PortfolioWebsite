@@ -5,6 +5,7 @@ import PipelineDiagram from './components/PipelineDiagram'
 import LedgerDiagram from './components/LedgerDiagram'
 import DedupDiagram from './components/DedupDiagram'
 import ResidualDiagram from './components/ResidualDiagram'
+import GraphDiagram from './components/GraphDiagram'
 import Timeline from './components/Timeline'
 import { ME, VITALS, ROLES, CAPABILITIES, PROJECTS, ALSO, SKILLS, HONOURS } from './data'
 
@@ -18,6 +19,7 @@ const DIAGRAMS = {
   converten: LedgerDiagram,
   perfin: DedupDiagram,
   econometrics: ResidualDiagram,
+  gcnn: GraphDiagram,
 }
 
 const NAV = [
@@ -268,7 +270,7 @@ export default function App() {
         {/* ------------------------------------------------------------- work */}
         <section id="work" className="scroll-mt-24 border-t border-hair py-28 sm:py-36">
           <div className="shell">
-            <SectionHead aside="Five systems, two in production">
+            <SectionHead aside="Six systems, two in production">
               What I’m building
             </SectionHead>
 
